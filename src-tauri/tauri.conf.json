@@ -1,0 +1,62 @@
+{
+  "productName": "InstaFlux",
+  "version": "0.1.0",
+  "identifier": "com.developerpranav.instaflux",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "InstaFlux",
+        "width": 1120,
+        "height": 760,
+        "minWidth": 320,
+        "minHeight": 490,
+        "visible": false,
+        "decorations": false,
+        "backgroundColor": "#141416"
+      }
+    ],
+    "security": {
+      "csp": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' asset: data:; connect-src ipc: http://ipc.localhost 'self'; frame-src 'none'; object-src 'none'; base-uri 'none'",
+      "capabilities": [
+        {
+          "identifier": "shell",
+          "webviews": ["main"],
+          "permissions": [
+            "core:event:allow-listen",
+            "core:event:allow-unlisten",
+            "core:window:allow-start-dragging",
+            "core:window:allow-toggle-maximize",
+            "core:window:allow-minimize",
+            "core:window:allow-is-maximized",
+            "core:window:allow-is-minimized",
+            "core:window:allow-is-fullscreen",
+            "core:window:allow-set-fullscreen",
+            "core:window:allow-set-always-on-top",
+            "core:window:allow-hide",
+            "core:window:allow-show",
+
+            "core:window:allow-outer-position",
+            "core:window:allow-inner-size",
+            "core:window:allow-available-monitors",
+            "core:window:allow-set-size",
+            "core:window:allow-set-position"
+          ]
+        }
+      ]
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["nsis"],
+    "publisher": "Developer Pranav",
+    "icon": ["icons/icon.ico", "icons/icon.png"]
+  }
+}
+
